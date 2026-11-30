@@ -36,18 +36,25 @@ var PORTAL = {
   '/portfolio-category/destacados': '/#proyectos',
   // Páginas ocultas con visitas en Google (no hay ficha propia todavía): a la ficha más cercana
   '/laton-y-bronce': '/productos/pernos-bronce-silicio',
-  '/tuercas-estandares-y-especiales': '/productos/pernos-bronce-silicio',
-  // Catálogos PDF viejos -> catálogos nuevos (no están en /img/wp)
-  '/wp-content/uploads/2025/01/PERNOS-SILICIO.pdf': '/catalogos/pernos-bronce-silicio.pdf',
-  '/wp-content/uploads/2025/01/CATOLOGO-ALCANTARILLA_compressed.pdf': '/catalogos/alcantarillas.pdf',
-  '/wp-content/uploads/2025/01/ACCESORIOS-PARA-TUBERIA.pdf': '/catalogos/accesorios-para-tuberia.pdf',
-  '/wp-content/uploads/2025/01/JOCE-CIA-LTDA-CATALOGO-POSTES.pdf': '/catalogos/postes.pdf',
-  '/wp-content/uploads/2025/01/JOCE-CIA-LTDA-GRAITING-TRAMEX.pdf': '/catalogos/grating-tramex.pdf',
-  '/wp-content/uploads/2025/01/RESINA-DE-ANCLAJE.pdf': '/catalogos/resina-de-anclaje.pdf'
+  '/tuercas-estandares-y-especiales': '/productos/pernos-bronce-silicio'
+};
+// Catálogos PDF de la web vieja (wp-content/uploads/2025/01) -> catálogos nuevos.
+// Llegan por /portal/wp-content/... (www) o por /img/wp/... (jocecia.com sin www: el cPanel los manda ahí).
+var PDF_VIEJOS = {
+  'PERNOS-SILICIO.pdf': '/catalogos/pernos-bronce-silicio.pdf',
+  'CATALOGO-ALCANTARILLA_compressed.pdf': '/catalogos/alcantarillas.pdf',
+  'CATOLOGO-ALCANTARILLA_compressed.pdf': '/catalogos/alcantarillas.pdf',
+  'ACCESORIOS-PARA-TUBERIA.pdf': '/catalogos/accesorios-para-tuberia.pdf',
+  'JOCE-CIA-LTDA-CATALOGO-POSTES.pdf': '/catalogos/postes.pdf',
+  'JOCE-CIA-LTDA-GRAITING-TRAMEX.pdf': '/catalogos/grating-tramex.pdf',
+  'RESINA-DE-ANCLAJE.pdf': '/catalogos/resina-de-anclaje.pdf'
 };
 function mover(dest, code) {
   return { statusCode: code, statusDescription: code === 301 ? 'Moved Permanently' : 'Found',
            headers: { location: { value: dest } } };
+}
+function pdfViejo(ruta) {            // ruta = '2025/01/ARCHIVO.pdf'
+  return ruta.indexOf('2025/01/') === 0 ? PDF_VIEJOS[ruta.slice(8)] : undefined;
 }
 function handler(event) {
   var req = event.request;
@@ -64,10 +71,10 @@ function handler(event) {
   var sin = uri.replace(/\/+$/, '');
   if (sin === '/portal' || sin.indexOf('/portal/') === 0) {
     var resto = sin.slice(7);
-    if (PORTAL[resto]) return mover(PORTAL[resto], 301);
-    if (resto.indexOf('/wp-content/uploads/') === 0) return mover('/img/wp/' + resto.slice(20), 301);
+    if (resto.indexOf('/wp-content/uploads/') === 0) return mover(pdfViejo(resto.slice(20)) || '/img/wp/' + resto.slice(20), 301);
     return mover(PORTAL[resto] || '/', 301);   // cualquier otra página vieja va a la portada
   }
+  if (uri.indexOf('/img/wp/') === 0 && pdfViejo(uri.slice(8))) return mover(pdfViejo(uri.slice(8)), 301);
   // una sola dirección por página (Google marcaba /index.html como copia de la portada):
   // /x.html -> /x y /carpeta/index.html -> /carpeta/
   if (/\.html$/.test(uri) && uri !== '/404.html') return mover(uri.replace(/(index)?\.html$/, ''), 301);
