@@ -234,9 +234,9 @@
       function fill(i){var o=OBRAS[i],t=ZO(o),u=o.img||(o.pr&&PRODS[o.pr]&&PRODS[o.pr].img[0]),lbl=TR('Ver proyecto','View project');
         var arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
         card.style.setProperty('--c',SECT[o.s].c);
-        card.innerHTML='<div class="ph">'+(u?'<img src="'+VI(u,640)+'" alt="'+esc(t.t)+'" decoding="async" onload="this.classList.add(\'ok\')" onerror="this.remove()">':'')+'<span class="badge"><i></i>'+ZO(SECT[o.s])+'</span></div>'+
+        card.innerHTML='<div class="ph">'+(u?'<img src="'+VI(u,640)+'" alt="'+esc(t.t)+'" decoding="async">':'')+'<span class="badge"><i></i>'+ZO(SECT[o.s])+'</span></div>'+
           '<button type="button" class="x" aria-label="'+(TR('Cerrar','Close'))+'">×</button><div class="bd">'+(o.satEl.classList.contains('cl-in')&&mq.matches?'<button type="button" class="bk" data-k="'+o.cg+'">‹ '+(TR('Todas en ','All in '))+esc(CL[o.cg].c.n)+'</button>':'')+'<p class="tt">'+esc(t.t)+'</p><span class="loc">'+esc(o.city)+' · '+esc(o.prov)+(o.apx?(TR(' (aprox.)',' (approx.)')):'')+'</span>'+(o.pr?'<a class="go" href="/proyectos/'+PRURL[o.pr]+'">'+lbl+arrow+'</a>':'<a class="go" href="#social">'+lbl+arrow+'</a>')+'</div>';
-        var im=card.querySelector('img');if(im&&im.complete&&im.naturalWidth)im.classList.add('ok')}
+        var im=card.querySelector('img');if(im){im.onload=function(){im.classList.add('ok')};im.onerror=function(){im.remove()};if(im.complete&&im.naturalWidth)im.classList.add('ok')}}
       function show(i){cur=i;clk=null;card.classList.remove('lst');if(i!==shown){fill(i);shown=i}OBRAS.forEach(function(o,k){o.satEl.classList.toggle('on',k===i)});
         for(var k in CL)CL[k].el.classList.toggle('on',OBRAS[i].satEl.classList.contains('cl-in')&&OBRAS[i].cg===k);card.classList.add('open');place()}
       function showCl(k){var g=CL[k],l=L();clk=k;shown=-1;card.classList.add('lst');
@@ -474,7 +474,7 @@
     if(cvUrl===url&&cvDoc){goPage(cvWant,true);return}
     cvUrl=url;cvDoc=null;cvZoom=1;var task=++cvTask;pagesEl.innerHTML='';thEl.innerHTML='';
     msg.textContent=TR('Cargando catálogo…','Loading catalog…');
-    lib().then(function(L){return L.getDocument(url).promise}).then(function(doc){if(task!==cvTask)return;cvDoc=doc;build(doc,task)})
+    lib().then(function(L){return L.getDocument({url:url,isEvalSupported:false}).promise}).then(function(doc){if(task!==cvTask)return;cvDoc=doc;build(doc,task)})
       .catch(function(){if(task!==cvTask)return;cvUrl='';msg.innerHTML=(TR('No se pudo mostrar el catálogo aquí. ','The catalog could not be shown here. '))+'<a href="'+url+'" target="_blank" rel="noopener">'+(TR('Abrir el PDF','Open PDF'))+'</a>'});
   }
   function cvPage(n){cvLoad(PDF,null,n)}

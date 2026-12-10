@@ -67,3 +67,11 @@ Regla: **nunca editar a mano** `productos/*.html`, `proyectos/*.html` ni `trabaj
 ## Historia
 
 `herramientas/migracion/` guarda cómo se pasó de las páginas escritas a mano a datos + plantillas (noviembre 2026): `extraer_productos.py` y `extraer_proyectos.py` leyeron las páginas y escribieron `datos/`. `fuente-wp.json` es la exportación del WordPress original (fuente de los textos de las fichas).
+
+## Seguridad: regla CSP (Content-Security-Policy)
+
+CloudFront manda la cabecera CSP con la lista de lugares desde donde la web puede cargar código, letras, fotos y marcos. La regla vigente está en `servidor/csp.txt` (una sola línea, igual a la de CloudFront).
+
+- **No poner `<script>` con código dentro del HTML ni atributos `onclick=`/`onload=`**: el navegador los bloquea. El código va en `/js/*.js` y los eventos se asignan desde JS (`el.onclick=...`). Los `<script type="application/ld+json">` (datos para Google) sí están permitidos.
+- **Servicio externo nuevo** (otro mapa, chat, video, analítica): agregar su dominio a la directiva que corresponda en `servidor/csp.txt` y en CloudFront, o no va a cargar.
+- Para probar en local con la regla puesta: construir `_site` y servirlo con la cabecera `Content-Security-Policy` (o `-Report-Only`); los bloqueos salen en la consola del navegador.

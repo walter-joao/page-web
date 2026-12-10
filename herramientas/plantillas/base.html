@@ -21,10 +21,7 @@
 <meta content="{{ sitio.color_tema }}" name="theme-color"/>
 <meta content="telephone=no" name="format-detection"/>
 <link href="{{ sitio.icono }}" rel="icon"/>
-{% block estilo %}{% endblock %}<script>
-/* Si el optimizador de imágenes de Vercel falla, se usa la foto original */
-document.addEventListener('error',function(e){var i=e.target;if(i.tagName!=='IMG'||!i.dataset.o||i.dataset.f)return;i.dataset.f='1';i.removeAttribute('srcset');i.src=i.dataset.o},true);
-</script>
+{% block estilo %}{% endblock %}<script async src="/js/inicio.js"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&amp;family=Open+Sans:wght@400..700&amp;display=swap" rel="stylesheet"/>
