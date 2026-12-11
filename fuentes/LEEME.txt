@@ -1,0 +1,3 @@
+Montserrat y Open Sans, descargadas de Google Fonts el 2026-12-10 (versiones variables, subconjuntos latin y latin-ext).
+Licencia: SIL Open Font License 1.1 (https://openfontlicense.org). Se pueden usar, guardar y servir libremente en la web.
+Se sirven desde aquí para no enviar la IP de los visitantes a Google (caso LG München I, 3 O 17493/20, 20-01-2022).

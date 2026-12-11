@@ -47,6 +47,8 @@ Regla: **nunca editar a mano** `productos/*.html`, `proyectos/*.html` ni `trabaj
 
 **Agregar o cambiar una foto propia (portada u otras que no vienen del WordPress).** Poner el original, lo más grande posible, en `img/originales/<carpeta>/<nombre>.jpg` (esa carpeta no se publica). Declararlo en `datos/fotos.json` con sus anchos y, si se verá a pantalla completa en celular, `"movil": {"foco": [x, y]}` (el punto de la foto que no se puede cortar, de 0 a 1). Luego `python3 herramientas/fotos.py` genera los WebP con la misma calidad, y `python3 herramientas/fotos.py --html <carpeta>/<nombre>` imprime el `<picture>` para pegar en el HTML. Los WebP generados sí se suben. Las fotos de `img/wp` e `img/obras` no hace falta declararlas: se achican solas al publicar en AWS (y en Vercel con su optimizador).
 
+**Letras.** Montserrat y Open Sans se sirven desde `/fuentes/` (no desde Google, para no mandar la IP de los visitantes a Google). Los `@font-face` están al inicio de `css/comun.css`. Para otra letra: bajar el `.woff2`, ponerlo en `/fuentes/` y agregar su `@font-face`.
+
 **Cambiar colores o letras.** Todas las variables (`--brand`, `--accent`, `--bg`, `--f-display`...) están al principio de `css/comun.css`: un bloque para el modo claro y dos para el oscuro. Única excepción: las páginas interiores usan un fondo oscuro `#070d17` en vez del `#05090f` de la portada (al inicio de `css/paginas.css`; diferencia heredada, unificar es decisión de diseño).
 
 **Agregar un texto traducible a una plantilla.** El español va dentro de la etiqueta; inglés y chino en `data-en` y `data-zh`. `js/paginas.js` los cambia al tocar ES / EN / 中文.
